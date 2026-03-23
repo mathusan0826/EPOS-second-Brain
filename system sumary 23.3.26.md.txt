@@ -1,0 +1,39 @@
+System Name: SCSTix EPOS
+System Type: Electronic Point of Sale (EPOS) & Retail Management System
+Purpose: To manage in-store and online sales, inventory, customers, and staff across multiple venues/sites with real-time data syncing.
+
+User Roles:
+- Admin: Has full system control. They oversee everything including system settings, system-wide analytics, all users, audit logs, and global promotional features (banners/coupons).
+- Cashier: Operates the physical store checkout. They handle the POS terminal, process customer orders, manage cash drawers, process returns, and interact with hardware (receipt printers/scanners).
+- Others: 
+  - Manager: Oversees daily store operations, manages inventory/stock, handles team & cashier management, counters, and generates Z-Reports.
+  - Staff: Handles backend order fulfillment, specifically the order queue and verifying pickup orders.
+  - Customer/Guest: Browses the online shop, places online orders, tracks order history, and requests returns via the customer portal.
+
+Admin Features:
+- System Settings & Venue/Site Configuration
+- Advanced Sales Analytics & Dashboard
+- Full Customer & User (Staff/Role) Management
+- Promotion Management (Banners & Coupons)
+- System Audit Logs (Tracking all actions)
+- Access to all Manager-level features (Inventory, Reports, Returns)
+
+User Flow:
+1. Customer browses the online shop and places an order, OR a Cashier rings up items for a walk-in customer using the POS Terminal.
+2. The order is processed in real-time. If it's a physical order, the Cashier collects payment and prints a receipt. If it's an online pickup order, Staff members prepare it via the Staff Dashboard.
+3. Inventory is automatically updated across the system. Managers perform end-of-day tasks like Z-Reports and stocktakes, while Admins review the overall sales analytics.
+
+System Workflow:
+- The system operates on a centralized, real-time database (Supabase). When an action occurs (like a sale or inventory update), it instantly syncs across all devices. The application uses a strict Role-Based Access Control (RBAC) router, ensuring users are immediately redirected to their specific dashboard upon login and can only access tools relevant to their job.
+
+Reports:
+- Z-Report (End-of-day register closure and sales summaries for Managers/Admins)
+- Analytics Dashboard (Visual trends and sales metrics for Admins)
+- General Activity Reports (Sales, stock, and staff performance for Managers)
+- Audit Logs (Security and action tracking reports for Admins)
+
+Security:
+- Role-Based Protected Routes (Users cannot access pages outside their assigned role).
+- Authentication Context (`AuthContext`) enforcing secure login sessions.
+- Real-time Audit Logging to track who performed specific actions (e.g., overriding prices, deleting users).
+- Database-level security through Supabase and secure UI error boundaries.

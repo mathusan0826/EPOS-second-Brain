@@ -1,0 +1,401 @@
+Standalone Merchandise POS System – Initial Scope Brief
+1. Background
+Optimo’s current product is focused on bookings, tickets, timeslots, and venue-related operations. Merchandise retail has different operational needs and should now be treated as a separate domain.
+The proposed approach is to develop a new standalone merchandise POS system, outside of Optimo, focused purely on retail product sales and inventory management.
+This new system will not initially handle:
+•	bookings
+•	tickets
+•	timeslots
+•	timed assets
+•	Optimo-style package sales
+Those requirements will be addressed later in a separate POS initiative for Optimo bookings.
+However, the standalone merchandise POS system must integrate with Optimo in key areas, especially around:
+•	Users (phase 1)
+•	Venues (phase 1)
+•	Sites / outlets within venues (phase 1)
+•	Shared cart / checkout integration for online sales (phase 2)
+________________________________________
+2. High-Level Objective
+To deliver a standalone, retail-focused merchandise platform that supports:
+•	in-person POS sales
+•	merchandise inventory management
+•	barcode-based retail operations
+•	returns and refunds
+•	outlet-based stock control
+•	future online cart integration with Optimo
+The solution should be suitable for:
+•	retail outlets
+•	box office merchandise counters
+•	venue shops
+•	call-centre or back-office merchandise orders where required
+________________________________________
+3. Scope Summary
+In Scope
+Phase 1
+•	Merchandise POS sales
+•	Merchandise inventory management
+•	Product catalogue
+•	Barcode support
+•	Returns / refunds
+•	User integration with Optimo
+•	Venue integration with Optimo
+•	Site / outlet integration with Optimo
+Phase 2
+•	API exposure for shared cart integration with the Optimo online booking portal
+•	Single customer checkout journey for tickets + merchandise (handled by Optimo)
+•	Combined payment orchestration across both systems (mostly orchestrated from the Optimo side)
+Out of Scope
+•	Ticketing
+•	Booking management
+•	Timeslot-based assets
+•	Event inventory
+•	Court hire / activity booking
+•	Optimo booking workflows
+•	Shared operational basket in POS with booking items
+________________________________________
+4. Target Operating Model
+The new system will operate as a standalone retail platform, but aligned to Optimo master data where required.
+Conceptual model
+Optimo
+ ├─ Users
+ ├─ Venues
+ ├─ Sites / outlets
+ └─ Booking / ticket commerce
+
+Standalone Merchandise POS
+ ├─ Products
+ ├─ Inventory
+ ├─ Retail sales
+ ├─ Returns
+ ├─ Stock control
+ └─ APIs for online cart integration
+Optimo remains the source of truth for selected shared entities, while the new merchandise platform owns the retail domain.
+________________________________________
+5. Business Objectives
+5.1 Operational Objectives
+•	Enable fast in-person merchandise sales
+•	Support multiple outlets within venues
+•	Improve stock visibility and retail control
+•	Reduce manual merchandise handling and reconciliation
+•	Support standard retail hardware and workflows
+5.2 Strategic Objectives
+•	Decouple merchandise retail from Optimo booking complexity
+•	Create a platform that can evolve independently
+•	Enable future e-commerce integration with Optimo
+•	Support a unified customer checkout journey online in a later phase
+________________________________________
+6. Functional Scope – Merchandise POS
+6.1 Point of Sale Transactions
+The POS must support fast retail transactions for merchandise items.
+Core capabilities
+•	Add products to basket
+•	Search products by name / SKU
+•	Scan barcode to add item
+•	Change quantity
+•	Void basket line
+•	Suspend / resume sale
+•	Apply discounts
+•	Calculate tax
+•	Complete sale and issue receipt
+Payment support
+•	Cash
+•	Card
+•	Split tender
+•	Gift voucher / store credit (optional) (may also be integrated with Optimo in a future phase)
+•	Refund to original payment method where supported
+Receipt handling
+•	Printed receipt
+•	Reprint receipt
+•	Digital receipt option (future or optional)
+________________________________________
+6.2 Product Catalogue Management
+The system must support a merchandise product catalogue.
+Product master data
+•	SKU / item code
+•	Barcode
+•	Product name
+•	Short and long description
+•	Category / subcategory
+•	Retail price
+•	Tax code
+•	Cost price
+•	Status (active / inactive)
+Additional product capabilities
+•	Product variants (size, colour, style)
+•	Product images
+•	Brand / supplier
+•	Attribute-based products
+•	Seasonal / limited edition tagging
+________________________________________
+6.3 Inventory Management
+This is a core requirement and one of the primary reasons for building the standalone system.
+Inventory features
+•	Track stock on hand
+•	Track stock by site / outlet
+•	Support inventory adjustments
+•	Transfer stock between sites
+•	Receive stock into outlet/store
+•	Stock count / stocktake
+•	Low-stock alerts
+•	Damaged / lost stock recording
+•	Returned stock handling
+Inventory model considerations
+•	Central inventory plus outlet-level stock
+•	Reserved stock concept for online orders
+•	Available-to-sell stock
+•	Inventory movement history / audit trail
+________________________________________
+6.4 Barcode Support
+Barcode support is essential for efficient retail use.
+Requirements
+•	Barcode scanning in POS
+•	Barcode-based product lookup
+•	Support standard barcode formats
+•	Ability to manage multiple barcodes per item where needed
+•	Serial number tracking for high value products
+Optional:
+•	Barcode label printing
+________________________________________
+6.5 Returns, Refunds and Exchanges
+The solution must support retail after-sales processes.
+Core requirements
+•	Return full sale
+•	Return partial sale
+•	Exchange item
+•	Refund by original payment method where supported
+•	Refund by store credit where permitted
+•	Return reason capture
+•	Returned stock handling rules
+•	Non-returnable item rules
+________________________________________
+6.6 Pricing and Promotions
+Pricing requirements
+•	Standard retail prices
+•	Outlet-specific pricing if needed
+•	Temporary promotional prices
+•	Discount codes / promotions
+•	Staff-authorised manual discount
+•	Price override with permissions
+Optional future:
+•	Bundles / multibuy offers
+•	Loyalty pricing
+•	customer-segment pricing
+________________________________________
+6.7 Cash Management
+For physical outlets, the POS should support operational cash control.
+Requirements
+•	Open till / float
+•	Cash sale handling
+•	Cash lift / drop
+•	End-of-day cash reconciliation
+•	Variance reporting
+•	Till closure reporting
+________________________________________
+6.8 Reporting
+The platform should provide core retail operational reporting.
+Required reports
+•	Daily sales by site
+•	Sales by product
+•	Sales by category
+•	Refunds / returns
+•	Discount usage
+•	Stock on hand
+•	Stock movement history
+•	Low stock report
+•	Cash reconciliation report
+•	Sales by user / operator
+________________________________________
+7. Master Data and Integration with Optimo
+7.1 Phase 1 Integration Scope
+The standalone merchandise system should integrate with Optimo for the following shared entities.
+Users
+Optimo remains the likely source of truth for users in phase 1.
+Possible integration requirements:
+•	user synchronisation from Optimo to merchandise system
+•	user identity mapping
+•	user status / activation sync
+•	role mapping for retail users
+•	SSO or federated authentication if feasible
+Venues
+Venues should be synchronised from Optimo.
+Possible fields:
+•	venue identifier
+•	venue name
+•	status
+•	address / location metadata where relevant
+Sites / outlets
+Sites represent retail outlets within venues.
+Possible fields:
+•	site identifier
+•	parent venue
+•	site name
+•	type
+•	status
+•	opening / operational attributes if required
+7.2 Integration Principles
+•	Clear system ownership per entity
+•	Stable external IDs between systems
+•	Incremental sync and retry handling
+•	Audit and error logging for failed syncs
+•	Avoid duplicate manual maintenance of shared master data
+________________________________________
+8. Online Integration – Phase 2
+A key future requirement is to support shared cart integration between Optimo online ticket sales and the standalone merchandise platform.
+8.1 Desired Customer Journey
+A customer should be able to:
+•	add tickets / bookings in Optimo
+•	add merchandise items from the standalone merchandise system
+•	see both in one online basket
+•	complete checkout in one payment transaction
+8.2 Implication for the Merchandise System
+The standalone system must expose APIs that allow Optimo to:
+•	browse merchandise catalogue
+•	retrieve price and availability
+•	add / reserve items in cart context
+•	validate basket contents
+•	create merchandise order after successful payment
+•	release reservations when basket expires or payment fails
+8.3 Phase 2 API Capabilities
+The merchandise system should be designed to expose APIs for:
+•	product search
+•	product detail
+•	stock availability by site / fulfilment location
+•	cart line validation
+•	inventory reservation / release
+•	order creation
+•	payment status confirmation
+•	refund / cancellation integration if needed later
+8.4 Key Design Consideration
+Although shared cart is phase 2, the merchandise platform should be designed from the beginning with:
+•	API-first architecture
+•	stable product and inventory identifiers
+•	reservation model for online stock
+•	event/message support for order and stock updates
+This avoids rework later.
+________________________________________
+9. Non-Functional Requirements
+Performance
+•	Fast POS interaction for in-person retail sales
+•	Barcode scan to basket response should feel near-instant
+•	Checkout flow should complete within a few seconds under normal conditions
+Reliability
+•	High availability for outlet operations
+•	Protection against duplicate sales / duplicate payment processing
+•	Robust handling of partial failures
+Auditability
+•	Full audit trail for:
+o	sales
+o	refunds
+o	price overrides
+o	stock adjustments
+o	user actions
+Security
+•	Role-based permissions
+•	Secure payment handling
+•	Separation of administrative vs POS operational permissions
+Scalability
+•	Multiple venues
+•	Multiple sites per venue
+•	Multiple tills / terminals per site
+•	Growth in products and stock volumes
+Extensibility
+The platform should be capable of later supporting:
+•	e-commerce
+•	click and collect
+•	store transfers
+•	richer promotion engine
+•	loyalty integration
+________________________________________
+10. Key Roles / Users of the System
+The system should support different user types such as:
+•	Retail cashier / POS operator
+•	Outlet supervisor
+•	Inventory manager
+•	Merchandise administrator
+•	Finance / reconciliation user
+•	System administrator
+________________________________________
+11. Key Open Questions for Solution Design
+These are the main items the solutions team should clarify early.
+Business / operating model
+•	Will merchandise be stocked centrally, locally at site level, or both?
+•	Are online and in-store inventory shared?
+•	Are returns allowed at any site or only original site?
+•	Will all sites sell the same products?
+Integration / architecture
+•	Which system is source of truth for user roles?
+•	Will authentication be shared with Optimo?
+•	Will venue/site sync be real-time or scheduled?
+•	How will stock reservation work for shared cart scenarios?
+Commercial / payments
+•	Will payment terminal integration be handled directly in the merchandise platform?
+•	Do refunds need to support mixed payment methods?
+•	Do you need store credit or gift cards?
+________________________________________
+12. Recommended Delivery Phasing
+Phase 1 – Standalone merchandise retail platform
+Focus on getting a complete retail operation working.
+Includes:
+•	POS sales
+•	inventory control
+•	products
+•	barcode support
+•	returns / refunds
+•	user / venue / site integration
+Phase 2 – Shared online commerce integration
+Focus on connecting the new platform to Optimo digital sales channels.
+Includes:
+•	merchandise APIs for Optimo portal
+•	shared cart support
+•	stock reservation
+•	unified checkout orchestration
+Phase 3 – Future optional enhancements
+Potential extensions:
+•	native e-commerce storefront
+•	click and collect
+•	purchase ordering / supplier management
+•	advanced promotions
+•	loyalty / CRM integration
+________________________________________
+13. Summary
+The proposed solution is a new standalone merchandise POS and inventory platform, separate from Optimo’s booking domain.
+It should initially deliver:
+•	efficient in-person merchandise sales
+•	stock and outlet management
+•	standard retail processes such as barcode scanning, returns and reconciliation
+•	master data integration with Optimo for users, venues and sites
+It should also be designed from the outset to support a later shared online cart and checkout integration with Optimo.
+This approach keeps merchandise retail operationally independent, while still enabling a joined-up customer journey across both platforms over time.
+
+Video Agenda 
+1.	Show an overview of the features and capabilities of this POS system, which is a white-labelled component that can run on its own as well as be encapsulated within a third party system. 
+2.	Start demo, beginning with a login function, which can be either traditional user name + password, SSO integrated and possibly biometric as well. Can you check what POS systems do nowadays for quick and easy switch between users who share the same terminal? You often see staff using their cards to swipe in, but there may be improved ways of authenticating staff now. 
+3.	The login function should detect where they are, venue and site wise, but with option to confirm that.
+4.	Shift start. We don’t want to show the full shift start procedure here, but just some label or message indicating that there is already a shift started today and with the option to close and start another shift. 
+5.	Main POS page. Product selection – show the ways to categorise and note that the layout is configurable by site. 
+6.	Add products by navigation, search and barcode. 
+7.	Show the product variants when adding a clothing item. Since this could be quite easily to make manual mistakes, it might be best to just show the barcode scanning feature here where after scanning a barcode a clothing item gets added with correct size and colour indicated in the cart area. 
+8.	Discount code. Preferably show a staff discount of 20% or so being added, with manager approval (check for ways for the manager to quickly and easily approve).   
+9.	Take payment. I think that is okay the way you have done it already.
+10.	Show receipt. Again okay, but you may need to tweak with the product variants showing.
+11.	Order listing and pickup/despatch. I think you can keep this.
+12.	Customer Returns. Show a quick return from customer with return policies automatically displayed, return options (exchange or refund), capture reason and then complete the transaction with either a refund or exchange. 
+13.	Hardware selection. Keep as is. 
+14.	Profile. Not sure about this “Member since”… is that as in “member of staff”? Memberships are usually for customers. Those metrics in the Profile page are they meant to be for the current day or something else? It all looks a bit too similar to the customer profile page overall. 
+15.	Admin dashboard. There should be a way to change period here as well, so you can see numbers for today, this week, last week, this month, custom period etc.
+16.	Reports and settings. Can we organise this a bit more so that report related activities are grouped/next to each other and then setup and configuration related activities grouped similarly. 
+17.	Reports – show a list of standard reports and a sample of one or two reports. 
+18.	Shift close with cash reconciliation. No need to show a lot of features here, but important to make the point that this is part of the system. 
+19.	User management/staff management. I think we only need one of these as it’s confusing otherwise. 
+20.	Customers. Points mentioned earlier. 
+21.	Audit logs. Can keep this.
+22.	Banners and coupons – while nice features they are not needed here for now. You can keep those as items in the menu, but don’t show the pages. 
+23.	Products. We need product list and product setup page, ideally with the variants setup, multiple barcodes as well as the optional “individually tracked by serial number” option for high value items. 
+	Product descriptions and images, including translated descriptions for use online and on tablets in store.
+24.	Inventory Management. We need to show pages for:
+	Stock take. These can be blind or standard, be scheduled or ad-hoc. A nice one would be to show in the notifications popup a request from a manager to carry out a stock take ASAP. 
+	Purchase order. Here we need to be careful, as it’s quite a dangerous rabbit hole to potentially fall into. Placing purchase orders can be anything from really basic single shop single supplier order to advanced multi-shop automated orders based on current stock levels + predictive sales over the next period, also taking lead times etc into account. I recommend going for a reasonably basic screen but with some suggestions of advanced features through buttons and links without showing any of it. Maybe it could be a toggle, for example, saying “Just for my site / Multiple sites” with the first option selected. 
+	Receive stock - into site. This can be either from a supplier or from another site, or even central warehouse (but leave that option out for now). Note that individually tracked stock has to be scanned in each one, to capture the serial numbers. 
+	Stock transfer – to another site. 
+	Stock return – to supplier. Items which have been returned from customers will end up in a local “returns location” for easy pickup here. Return policies and reasons should be noted here. Normally you will also need a return authorisation code from the supplier before you can despatch the goods back. 
+25.	Online store. Show just a couple of pages as sample pages, explaining that an API is available to easily incorporate into an existing online store/portal. 

@@ -1,0 +1,562 @@
+Standalone Merchandise POS System – Initial Scope Brief
+1. Background
+Optimo’s current product is focused on bookings, tickets, timeslots, and venue-related operations. Merchandise retail has different operational needs and should now be treated as a separate domain.
+The proposed approach is to develop a new standalone merchandise POS system, outside of Optimo, focused purely on retail product sales and inventory management.
+This new system will not initially handle:
+•	bookings
+•	tickets
+•	timeslots
+•	timed assets
+•	Optimo-style package sales
+Those requirements will be addressed later in a separate POS initiative for Optimo bookings.
+However, the standalone merchandise POS system must integrate with Optimo in key areas, especially around:
+•	Users (phase 1)
+•	Venues (phase 1)
+•	Sites / outlets within venues (phase 1)
+•	Shared cart / checkout integration for online sales (phase 2)
+________________________________________
+2. High-Level Objective
+To deliver a standalone, retail-focused merchandise platform that supports:
+•	in-person POS sales
+•	merchandise inventory management
+•	barcode-based retail operations
+•	returns and refunds
+•	outlet-based stock control
+•	future online cart integration with Optimo
+The solution should be suitable for:
+•	retail outlets
+•	box office merchandise counters
+•	venue shops
+•	call-centre or back-office merchandise orders where required
+________________________________________
+3. Scope Summary
+In Scope
+Phase 1
+•	Merchandise POS sales
+•	Merchandise inventory management
+•	Product catalogue
+•	Barcode support
+•	Returns / refunds
+•	User integration with Optimo
+•	Venue integration with Optimo
+•	Site / outlet integration with Optimo
+Phase 2
+•	API exposure for shared cart integration with the Optimo online booking portal
+•	Single customer checkout journey for tickets + merchandise (handled by Optimo)
+•	Combined payment orchestration across both systems (mostly orchestrated from the Optimo side)
+Out of Scope
+•	Ticketing
+•	Booking management
+•	Timeslot-based assets
+•	Event inventory
+•	Court hire / activity booking
+•	Optimo booking workflows
+•	Shared operational basket in POS with booking items
+________________________________________
+4. Target Operating Model
+The new system will operate as a standalone retail platform, but aligned to Optimo master data where required.
+Conceptual model
+Optimo
+ ├─ Users
+ ├─ Venues
+ ├─ Sites / outlets
+ └─ Booking / ticket commerce
+
+Standalone Merchandise POS
+ ├─ Products
+ ├─ Inventory
+ ├─ Retail sales
+ ├─ Returns
+ ├─ Stock control
+ └─ APIs for online cart integration
+Optimo remains the source of truth for selected shared entities, while the new merchandise platform owns the retail domain.
+________________________________________
+5. Business Objectives
+5.1 Operational Objectives
+•	Enable fast in-person merchandise sales
+•	Support multiple outlets within venues
+•	Improve stock visibility and retail control
+•	Reduce manual merchandise handling and reconciliation
+•	Support standard retail hardware and workflows
+5.2 Strategic Objectives
+•	Decouple merchandise retail from Optimo booking complexity
+•	Create a platform that can evolve independently
+•	Enable future e-commerce integration with Optimo
+•	Support a unified customer checkout journey online in a later phase
+________________________________________
+6. Functional Scope – Merchandise POS
+6.1 Point of Sale Transactions
+The POS must support fast retail transactions for merchandise items.
+Core capabilities
+•	Add products to basket
+•	Search products by name / SKU
+•	Scan barcode to add item
+•	Change quantity
+•	Void basket line
+•	Suspend / resume sale
+•	Apply discounts
+•	Calculate tax
+•	Complete sale and issue receipt
+Payment support
+•	Cash
+•	Card
+•	Split tender
+•	Gift voucher / store credit (optional) (may also be integrated with Optimo in a future phase)
+•	Refund to original payment method where supported
+Receipt handling
+•	Printed receipt
+•	Reprint receipt
+•	Digital receipt option (future or optional)
+________________________________________
+6.2 Product Catalogue Management
+The system must support a merchandise product catalogue.
+Product master data
+•	SKU / item code
+•	Barcode
+•	Product name
+•	Short and long description
+•	Category / subcategory
+•	Retail price
+•	Tax code
+•	Cost price
+•	Status (active / inactive)
+Additional product capabilities
+•	Product variants (size, colour, style)
+•	Product images
+•	Brand / supplier
+•	Attribute-based products
+•	Seasonal / limited edition tagging
+________________________________________
+6.3 Inventory Management
+This is a core requirement and one of the primary reasons for building the standalone system.
+Inventory features
+•	Track stock on hand
+•	Track stock by site / outlet
+•	Support inventory adjustments
+•	Transfer stock between sites
+•	Receive stock into outlet/store
+•	Stock count / stocktake
+•	Low-stock alerts
+•	Damaged / lost stock recording
+•	Returned stock handling
+Inventory model considerations
+•	Central inventory plus outlet-level stock
+•	Reserved stock concept for online orders
+•	Available-to-sell stock
+•	Inventory movement history / audit trail
+________________________________________
+6.4 Barcode Support
+Barcode support is essential for efficient retail use.
+Requirements
+•	Barcode scanning in POS
+•	Barcode-based product lookup
+•	Support standard barcode formats
+•	Ability to manage multiple barcodes per item where needed
+•	Serial number tracking for high value products
+Optional:
+•	Barcode label printing
+________________________________________
+6.5 Returns, Refunds and Exchanges
+The solution must support retail after-sales processes.
+Core requirements
+•	Return full sale
+•	Return partial sale
+•	Exchange item
+•	Refund by original payment method where supported
+•	Refund by store credit where permitted
+•	Return reason capture
+•	Returned stock handling rules
+•	Non-returnable item rules
+________________________________________
+6.6 Pricing and Promotions
+Pricing requirements
+•	Standard retail prices
+•	Outlet-specific pricing if needed
+•	Temporary promotional prices
+•	Discount codes / promotions
+•	Staff-authorised manual discount
+•	Price override with permissions
+Optional future:
+•	Bundles / multibuy offers
+•	Loyalty pricing
+•	customer-segment pricing
+________________________________________
+6.7 Cash Management
+For physical outlets, the POS should support operational cash control.
+Requirements
+•	Open till / float
+•	Cash sale handling
+•	Cash lift / drop
+•	End-of-day cash reconciliation
+•	Variance reporting
+•	Till closure reporting
+________________________________________
+6.8 Reporting
+The platform should provide core retail operational reporting.
+Required reports
+•	Daily sales by site
+•	Sales by product
+•	Sales by category
+•	Refunds / returns
+•	Discount usage
+•	Stock on hand
+•	Stock movement history
+•	Low stock report
+•	Cash reconciliation report
+•	Sales by user / operator
+________________________________________
+7. Master Data and Integration with Optimo
+7.1 Phase 1 Integration Scope
+The standalone merchandise system should integrate with Optimo for the following shared entities.
+Users
+Optimo remains the likely source of truth for users in phase 1.
+Possible integration requirements:
+•	user synchronisation from Optimo to merchandise system
+•	user identity mapping
+•	user status / activation sync
+•	role mapping for retail users
+•	SSO or federated authentication if feasible
+Venues
+Venues should be synchronised from Optimo.
+Possible fields:
+•	venue identifier
+•	venue name
+•	status
+•	address / location metadata where relevant
+Sites / outlets
+Sites represent retail outlets within venues.
+Possible fields:
+•	site identifier
+•	parent venue
+•	site name
+•	type
+•	status
+•	opening / operational attributes if required
+7.2 Integration Principles
+•	Clear system ownership per entity
+•	Stable external IDs between systems
+•	Incremental sync and retry handling
+•	Audit and error logging for failed syncs
+•	Avoid duplicate manual maintenance of shared master data
+________________________________________
+8. Online Integration – Phase 2
+A key future requirement is to support shared cart integration between Optimo online ticket sales and the standalone merchandise platform.
+8.1 Desired Customer Journey
+A customer should be able to:
+•	add tickets / bookings in Optimo
+•	add merchandise items from the standalone merchandise system
+•	see both in one online basket
+•	complete checkout in one payment transaction
+8.2 Implication for the Merchandise System
+The standalone system must expose APIs that allow Optimo to:
+•	browse merchandise catalogue
+•	retrieve price and availability
+•	add / reserve items in cart context
+•	validate basket contents
+•	create merchandise order after successful payment
+•	release reservations when basket expires or payment fails
+8.3 Phase 2 API Capabilities
+The merchandise system should be designed to expose APIs for:
+•	product search
+•	product detail
+•	stock availability by site / fulfilment location
+•	cart line validation
+•	inventory reservation / release
+•	order creation
+•	payment status confirmation
+•	refund / cancellation integration if needed later
+8.4 Key Design Consideration
+Although shared cart is phase 2, the merchandise platform should be designed from the beginning with:
+•	API-first architecture
+•	stable product and inventory identifiers
+•	reservation model for online stock
+•	event/message support for order and stock updates
+This avoids rework later.
+________________________________________
+9. Non-Functional Requirements
+Performance
+•	Fast POS interaction for in-person retail sales
+•	Barcode scan to basket response should feel near-instant
+•	Checkout flow should complete within a few seconds under normal conditions
+Reliability
+•	High availability for outlet operations
+•	Protection against duplicate sales / duplicate payment processing
+•	Robust handling of partial failures
+Auditability
+•	Full audit trail for:
+o	sales
+o	refunds
+o	price overrides
+o	stock adjustments
+o	user actions
+Security
+•	Role-based permissions
+•	Secure payment handling
+•	Separation of administrative vs POS operational permissions
+Scalability
+•	Multiple venues
+•	Multiple sites per venue
+•	Multiple tills / terminals per site
+•	Growth in products and stock volumes
+Extensibility
+The platform should be capable of later supporting:
+•	e-commerce
+•	click and collect
+•	store transfers
+•	richer promotion engine
+•	loyalty integration
+________________________________________
+10. Key Roles / Users of the System
+The system should support different user types such as:
+•	Retail cashier / POS operator
+•	Outlet supervisor
+•	Inventory manager
+•	Merchandise administrator
+•	Finance / reconciliation user
+•	System administrator
+________________________________________
+11. Key Open Questions for Solution Design
+These are the main items the solutions team should clarify early.
+Business / operating model
+•	Will merchandise be stocked centrally, locally at site level, or both?
+•	Are online and in-store inventory shared?
+•	Are returns allowed at any site or only original site?
+•	Will all sites sell the same products?
+Integration / architecture
+•	Which system is source of truth for user roles?
+•	Will authentication be shared with Optimo?
+•	Will venue/site sync be real-time or scheduled?
+•	How will stock reservation work for shared cart scenarios?
+Commercial / payments
+•	Will payment terminal integration be handled directly in the merchandise platform?
+•	Do refunds need to support mixed payment methods?
+•	Do you need store credit or gift cards?
+________________________________________
+12. Recommended Delivery Phasing
+Phase 1 – Standalone merchandise retail platform
+Focus on getting a complete retail operation working.
+Includes:
+•	POS sales
+•	inventory control
+•	products
+•	barcode support
+•	returns / refunds
+•	user / venue / site integration
+Phase 2 – Shared online commerce integration
+Focus on connecting the new platform to Optimo digital sales channels.
+Includes:
+•	merchandise APIs for Optimo portal
+•	shared cart support
+•	stock reservation
+•	unified checkout orchestration
+Phase 3 – Future optional enhancements
+Potential extensions:
+•	native e-commerce storefront
+•	click and collect
+•	purchase ordering / supplier management
+•	advanced promotions
+•	loyalty / CRM integration
+________________________________________
+13. Summary
+The proposed solution is a new standalone merchandise POS and inventory platform, separate from Optimo’s booking domain.
+It should initially deliver:
+•	efficient in-person merchandise sales
+•	stock and outlet management
+•	standard retail processes such as barcode scanning, returns and reconciliation
+•	master data integration with Optimo for users, venues and sites
+It should also be designed from the outset to support a later shared online cart and checkout integration with Optimo.
+This approach keeps merchandise retail operationally independent, while still enabling a joined-up customer journey across both platforms over time.
+
+STANDALONE MERCHANDISE POS SYSTEM
+Phase 1 — Sprint Plan & Detailed Task Guide
+
+
+
+
+Project	Standalone Merchandise POS
+Phase	Phase 1 — Standalone Retail Platform
+Duration	3 Months / 6 Sprints (2 weeks each)
+Target	Production-ready POS + Inventory system
+System	Optimo — Merchandise POS
+
+Phase 1 Overview — Sprint Summary
+
+Sprint	Dates	Title	Month	Key Focus
+S1	Week 1–2	Project Setup & Architecture	Month 1	Tech stack, DB schema, Auth, CI/CD
+S2	Week 3–4	Product Catalogue & Integration	Month 1	Products, variants, Optimo sync
+S3	Week 5–6	POS Sales Flow	Month 2	Basket, barcode scan, tax, receipts
+S4	Week 7–8	Payments & Cash Management	Month 2	Cash, card, split tender, till
+S5	Week 9–10	Inventory Management	Month 3	Stock, receiving, transfers, stocktake
+S6	Week 11–12	Returns, Reports & UAT	Month 3	Returns, all reports, UAT sign-off
+
+
+
+Critical Decisions — Must Confirm Early
+Decision	Deadline	Impact if Delayed
+Auth — Optimo SSO vs standalone	Sprint 1, Day 1	Sprint 2 Optimo integration blocked
+POS Hardware (tablet + scanner)	Before Sprint 3 starts	Barcode testing impossible
+Payment Terminal Vendor	End of Sprint 3	Card integration pushed to Sprint 5
+Stock model — central vs site-level	Sprint 1	Sprint 5 inventory design changes
+ 
+Sprint 1  Project Setup & Core Architecture	Week 1–2  |  Month 1 — Foundation
+
+Tasks
+
+Task	Task Name	Description	Type
+T1	Tech Stack Confirm	Backend framework, Database (MSSQL), Frontend framework, hosting d. 	Architecture
+T2	Database Schema Design	Products, Inventory, Users, Venues, Sites, Orders, Orderliness, Payments tables. Foreign keys, indexes plan, ERD document.	Backend
+T3	Auth System Setup	Optimo SSO vs standalone login decide. JWT token system, role-based permissions (cashier, supervisor, admin) setup.	Backend — Critical
+T4	Dev Environment & CI/CD	Local dev setup, Docker compose, staging server, GitHub/GitLab repo, branch strategy (main/dev/feature), automated test pipeline.	DevOps
+T5	Project Structure & API Skeleton	Folder structure, API routing pattern, base JSON response format, error handling middleware, logging setup.	Backend
+
+Team Responsibilities
+
+Role	Responsibilities
+Backend Developer	T2, T3, T5 — Schema design, auth system, API base structure
+DevOps / Full-stack	T4 — CI/CD pipeline, Docker, staging environment
+Tech Lead / PM	T1 — Tech stack decision, team alignment, Optimo auth decision
+All Developers	Local dev environment setup and verification
+
+	Sprint End Deliverables
+	  Staging server up and running
+	  Database migrations running cleanly
+	  Auth login working (JWT)
+	  Hello World API endpoint live
+
+
+
+
+Sprint 2  Product Catalogue & Optimo Integration	Week 3–4  |  Month 1 — Foundation
+
+Tasks
+
+Task	Task Name	Description	Type
+T1	Product CRUD API	Create/Read/Update/Delete endpoints. Fields: SKU, barcode, name, descriptions, category, retail/cost price, tax code, status.	Backend
+T2	Product Variants	Size, colour, style variants. Parent product → multiple variant SKUs. Price override per variant. Stock tracked per variant.	Backend
+T3	Optimo User Sync	Optimo API-லிருந்து users pull. Scheduled job (every 15 min or webhook). Role mapping. Sync error logging.	Integration
+T4	Optimo Venue + Site Sync	Venues and Sites/outlets pull from Optimo. External ID mapping. Status sync. Incremental sync with retry.	Integration
+T5	Admin UI — Product Management	Product list screen (search, filter). Add/edit product form. Variant management UI. Basic but functional.	Frontend
+T6	Barcode Management	Barcode field on product. Multiple barcodes per product. Barcode lookup API. Support EAN-13, Code128 formats.	Backend
+
+Team Responsibilities
+
+Role	Responsibilities
+Backend Developer	T1, T2, T3, T4, T6 — All APIs and sync jobs
+Frontend Developer	T5 — Admin product catalogue UI
+PM / Business Analyst	Optimo API docs confirm, test data prepare, sandbox access arrange
+
+Sprint End Deliverables
+	  Products add/edit working in admin panel
+	  Barcode lookup API working correctly
+	  Optimo users + venues syncing on schedule
+	  Product variants (size/colour/style) working
+
+Sprint 3  POS Sales Flow	Week 5–6  |  Month 2 — Core POS
+
+Tasks
+
+Task	Task Name	Description	Type
+T1	POS Screen UI	Cashier screen: left panel for product search + barcode input, right panel for basket. Touch-friendly for tablet hardware.	Frontend
+T2	Barcode Scan → Add to Basket	USB/Bluetooth scanner input. Scan → product lookup → add to basket. Not-found error handling. Speed test (3 scans/second).	Frontend + Backend
+T3	Product Search	Name/SKU search with live type-ahead results. Click to add to basket. Category filter. Response time under 200ms.	Frontend + Backend
+T4	Basket Operations	Quantity change, void line, clear basket. Line total + basket total. Tax calculation per line (by tax code). Variant select.	Frontend + Backend
+T5	Suspend / Resume Sale	Save current basket, start new sale. Suspended sales list screen. Resume restores basket. Site-level suspend (not cross-site).	Frontend + Backend
+T6	Order Creation API + Receipt	POST /orders with lines, quantities, prices, tax, site, user, timestamp. Receipt template (print-ready). Order number generation.	Backend
+
+Team Responsibilities
+
+Role	Responsibilities
+Senior Frontend Developer	T1, T2, T3, T4, T5 — Full POS cashier UI
+Backend Developer	T2 (lookup API), T4 (tax calculation), T6 — APIs
+QA / Tester	Barcode scanner hardware test, scan speed test, edge cases
+
+Sprint End Deliverables
+	  Cashier can scan items and build basket
+	  Suspend/resume sale working
+	  Tax calculated correctly per line
+	  Order saved to database with all fields
+	  Receipt template printable
+
+Sprint 4  Payments, Cash Management & Receipts	Week 7–8  |  Month 2 — Core POS
+
+Tasks
+
+Task	Task Name	Description	Type
+T1	Cash Payment Flow	Cash tender screen — cashier enters received amount, system shows change. Exact cash edge case handled. Order status 'paid'.	Frontend + Backend
+T2	Card / Terminal Integration	Payment terminal SDK integrate (Stripe Terminal / Adyen / SumUp). Send amount, receive result, handle approved/declined/timeout.	Backend — Vendor
+T3	Split Tender	Part cash + part card payment. Multiple payment lines per order. Remaining balance display. Validation: all splits must sum to total.	Frontend + Backend
+T4	Discounts + Price Override	% or fixed amount discount on basket or line. Price override (supervisor permission / PIN). Discount reason capture. Audit log.	Frontend + Backend
+T5	Till / Cash Management	Till open (float entry). Cash lift/drop mid-day. End-of-day close — expected vs actual. Variance report. Till session in DB.	Frontend + Backend
+T6	Receipt Print + Reprint	ESC/POS protocol integration (Epson/Star). Print on sale complete. Reprint by order number. Format: items, tax, total, order number.	Frontend + Backend
+
+Team Responsibilities
+
+Role	Responsibilities
+Backend Developer	T2 (terminal SDK), T3 (payment logic), T5 (till session management)
+Frontend Developer	T1, T3, T4, T5, T6 — all cashier payment screens
+Project Manager	T2 — payment terminal vendor decision and contract
+QA / Tester	Full payment flow end-to-end test, receipt format validation
+
+Sprint End Deliverables
+	  Cash sale complete → receipt printed
+	  Card payment via terminal working
+	  Split tender (cash + card) working
+	  Till open/close with variance report
+	  Discounts with audit log
+ 
+Sprint 5  Inventory Management	Week 9–10  |  Month 3 — Inventory & Reports
+
+Tasks
+
+Task	Task Name	Description	Type
+T1	Stock On Hand by Site	Each site stock qty track. Sale auto deduct. Stock level screen. Available-to-sell = on hand − reserved.	Backend + Frontend
+T2	Receive Stock Into Store	Stock receiving form — scan/enter products + quantity. Update stock on hand. Receiving note record (who, when, qty, supplier ref).	Backend + Frontend
+T3	Stock Transfer Between Sites	Transfer: from site → to site, product, quantity. Optional approval step. Dispatch deducts source. Receive credits destination.	Backend + Frontend
+T4	Inventory Adjustments	Manual adjustment form — product, qty change (+/-), reason codes (damaged/lost/found). Auth required for large adjustments. Audit trail.	Backend + Frontend
+T5	Stocktake / Stock Count	Stocktake session per site. Count sheet with expected qty. Enter actual count. Variance calc (expected vs actual). Confirm → auto adjust.	Backend + Frontend
+T6	Low Stock Alerts	Per-product reorder level. Stock drops below threshold → alert in dashboard + optional email. Alert dismiss/snooze. Low stock report.	Backend + Frontend
+
+Team Responsibilities
+
+Role	Responsibilities
+Senior Backend Developer	T1–T6 all backend APIs — inventory is complex business logic
+Frontend Developer	T2, T3, T4, T5 — receiving, transfer, adjustments, stocktake UI
+QA / Tester	Stock flow test (sale → deduct verify), transfer between sites test
+
+Sprint End Deliverables
+	  Stock auto-deducts when a sale is completed
+	  Stock receiving into store working
+	  Transfer between sites working
+	  Stocktake session complete with variance report
+	  Low stock alert firing correctly
+
+Sprint 6  Returns, Reporting & UAT	Week 11–12  |  Month 3 — Inventory & Reports
+
+Tasks
+
+Task	Task Name	Description	Type
+T1	Returns & Refund Flow	Find order by order number/receipt. Full or partial return select. Refund to original payment (card→card, cash→cash). Return reason. Non-returnable flag check.	Backend + Frontend
+T2	Exchange Flow	Return item + replacement item in one transaction. Price difference handling (top up or refund). Single exchange record in DB.	Backend + Frontend
+T3	Returned Stock Handling	Returned item → back to stock (if resellable) or mark damaged. Auto stock adjustment on return. Business rules for which site's stock.	Backend
+T4	Core Reports	Daily sales by site · Sales by product/category · Refunds · Discount usage · Stock on hand · Stock movement · Cash reconciliation · Sales by user. Export to CSV/PDF.	Backend + Frontend
+T5	Bug Fix + Performance	Sprint 1–5 bug backlog clear. POS load < 1 sec. Barcode scan response < 300ms. DB query optimisation. Edge case fixes from QA.	All Devs
+T6	UAT — User Acceptance Testing	Real users (cashier, supervisor, inventory manager) test all flows. Test scripts prepare. Bug log → fix → retest. Client sign-off.	Critical
+
+Team Responsibilities
+
+Role	Responsibilities
+Backend Developer	T1, T2, T3 (returns APIs), T4 (report queries and exports)
+Frontend Developer	T1, T2 (returns UI), T4 (reports UI), T5 (performance fixes)
+QA Lead	T5 comprehensive bug testing, T6 UAT coordination and test scripts
+Project Manager	T6 — stakeholder UAT sessions, feedback management, sign-off
+
+Sprint End Deliverables
+	 Returns and refunds working (full and partial)
+	  Exchange flow in single transaction
+	  All core reports exportable (CSV/PDF)
+	  UAT signed off by client/stakeholders
+	  Production deployment ready
+
+
+
+

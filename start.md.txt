@@ -1,0 +1,729 @@
+Below is a *concise scoping brief* you could give to your solutions / architecture team. I structured it as a *lightweight concept document*: objectives → scope → capabilities → key requirements → non-functional considerations. This format typically works well as a starting point for internal solution design.
+
+---
+
+# Retail Point of Sale (POS) Module – Initial Scope Brief
+
+## 1. Background
+
+The current *V4 Booking Manager* is designed for complex B2B bookings (packages, multiple attendees, payment schedules, negotiations, etc.). While powerful, it is not optimized for *fast retail-style transactions* such as walk-ins, simple ticket purchases, or merchandise sales.
+
+Operational teams such as *box office staff, retail staff, and call centre agents* require a *simplified, fast POS interface* that supports:
+
+* Quick booking creation
+* Instant payment and receipt/ticket issuance
+* Simple retail transactions
+* Minimal data entry
+
+This document outlines the high-level requirements for a *new POS module* that supports both:
+
+1. *Event and ticket bookings*
+2. *Retail merchandise sales*
+
+---
+
+# 2. High-Level Objectives
+
+The POS module should provide a *fast, simple retail sales workflow* for staff interacting directly with customers.
+
+### Core Objectives
+
+1. *Enable rapid sales processing*
+
+   * Minimise steps to complete a transaction.
+   * Suitable for high-volume environments (box office, event entry, retail kiosks).
+
+2. *Support both bookings and merchandise sales*
+
+   * Ticket sales
+   * Activity bookings
+   * Walk-in bookings
+   * Merchandise purchases
+
+3. *Support immediate payment and fulfilment*
+
+   * Cash payments
+   * Card payments
+   * Instant receipt and ticket printing.
+
+4. *Provide a retail-friendly user experience*
+
+   * Simple UI
+   * Barcode scanning
+   * Minimal customer data requirements.
+
+---
+
+# 3. Scope Overview
+
+The POS system will support two primary transaction types.
+
+| Area                                | Description                                   |
+| ----------------------------------- | --------------------------------------------- |
+| *POS for Event / Ticket Bookings* | Quick creation and payment of simple bookings |
+| *POS for Merchandise Sales*       | Retail product sales with inventory control   |
+
+Both areas should share the *same POS interface and transaction engine, with the ability to add **mixed baskets* (e.g., tickets + merchandise).
+
+---
+
+# 4. POS for Event and Ticket Type Bookings
+
+### Use Cases
+
+* Retail ticket sales (box office)
+* Walk-in activity bookings
+* Court hire bookings
+* Call centre quick bookings
+* Walk-in invoice payments
+* Ticket reprints
+
+### Key Functional Requirements
+
+#### 4.1 Product Selection
+
+Users should be able to quickly add:
+
+* Event tickets
+* Activities
+* Experiences
+* Court hire / facility bookings
+* Add-ons or extras
+
+Selection methods:
+
+* Quick search
+* Product tiles / favourites
+* Barcode / QR scanning
+* Event calendar selection
+
+---
+
+#### 4.2 Basket / Transaction Management
+
+A POS transaction should allow:
+
+* Multiple items per transaction
+* Quantity changes
+* Price overrides (with permissions)
+* Discounts / promotions
+* Taxes calculation
+* Booking fees or charges
+
+---
+
+#### 4.3 Customer Handling
+
+Customer handling should be flexible:
+
+* Anonymous / walk-in customer
+* Quick customer lookup
+* Create simple customer record
+* Attach booking to existing client
+
+---
+
+#### 4.4 Payments
+
+Supported payment types:
+
+* Cash
+* Credit / debit card
+* Gift cards / vouchers
+* Account payment (invoice settlement)
+* Split payments
+* Refund processing
+
+---
+
+#### 4.5 Fulfilment
+
+Upon completion:
+
+* Print receipt
+* Print tickets
+* Send digital receipt (optional)
+* Send digital tickets (optional)
+
+---
+
+#### 4.6 Operational Features
+
+* Ticket reprints
+* Refunds
+* Transaction lookup
+* Cash drawer integration
+* End-of-day cash reconciliation
+
+---
+
+# 5. POS for Merchandise Sales
+
+The POS module should also support *standard retail product sales*.
+
+---
+
+## 5.1 Merchandise Product Management
+
+Merchandise items should support:
+
+* SKU / product code
+* Barcode
+* Product name
+* Price
+* Tax category
+* Cost price
+* Category (e.g., clothing, souvenirs)
+
+Optional:
+
+* Variants (size, colour)
+* Product images
+
+---
+
+## 5.2 Inventory Management
+
+Unlike timed assets, merchandise requires *stock tracking*.
+
+Core capabilities:
+
+* Inventory quantity tracking
+* Stock per location / store
+* Stock reservation (optional)
+* Stock alerts
+* Stock adjustments
+
+Inventory operations:
+
+* Goods received
+* Stock transfers
+* Stock counts
+
+---
+
+## 5.3 Barcode Scanning
+
+POS should support:
+
+* Barcode scanning
+* Multiple barcode formats
+* Product lookup via barcode
+
+---
+
+## 5.4 Returns and Exchanges
+
+POS should support:
+
+* Merchandise returns
+* Exchanges
+* Partial refunds
+* Refund to original payment method
+
+---
+
+## 5.5 Retail Pricing
+
+Merchandise pricing features may include:
+
+* Fixed retail price
+* Discounting
+* Promotions
+* Staff price overrides
+* Bundles or combos
+
+---
+
+## 5.6 Receipts
+
+Receipts should support:
+
+* Line item breakdown
+* Taxes
+* Payment methods
+* Returns reference
+* Store details
+
+---
+
+# 6. Shared POS Features (Bookings + Merchandise)
+
+The POS platform should support both booking and retail items in a *single transaction basket*.
+
+Example:
+
+
+Basket
+-------
+2 x Event Tickets
+1 x T-Shirt
+1 x Souvenir Programme
+
+Total
+Tax
+Payment
+Receipt
+
+
+---
+
+# 7. Hardware Integration
+
+POS should support common retail hardware:
+
+* Receipt printers
+* Ticket printers
+* Barcode scanners
+* Cash drawers
+* Payment terminals
+
+---
+
+# 8. Reporting
+
+Basic reporting required:
+
+* Daily sales
+* Cash reconciliation
+* Product sales
+* Ticket sales
+* Refund reports
+* Inventory reports
+
+---
+
+# 9. Security and Permissions
+
+Permissions should control:
+
+* Price overrides
+* Refunds
+* Returns
+* Cash adjustments
+* Inventory adjustments
+
+---
+
+# 10. Non-Functional Requirements
+
+### Performance
+
+Transactions should complete within *1–2 seconds* in normal conditions.
+
+### Offline resilience
+
+Optional future capability:
+
+* POS offline mode
+* Sync transactions later.
+
+### Scalability
+
+Support:
+
+* Multiple POS terminals
+* High-volume events
+
+---
+
+# 11. Future Considerations (Not in Initial Scope)
+
+Possible future enhancements:
+
+* Self-service kiosks
+* Mobile POS
+* Online / POS basket integration
+* Loyalty programmes
+* Gift cards
+* Retail promotions engine
+* Multi-store inventory management
+
+---
+
+# 12. Relationship to Existing Booking System
+
+The POS module should:
+
+* Integrate with the *existing booking engine*
+* Reuse booking calculation logic where possible (e.g. totals, taxes, discounts).
+  For example, the existing booking calculation layer already aggregates package-level amounts to booking totals such as *gross, net, tax, discounts, and charges*. 
+
+However, the POS UI should provide a *simplified transaction flow* optimised for retail usage.
+
+Please take this into consideration as well:
+
+Yes — *this is absolutely worth considering, and in many cases it is **far cheaper and faster* than building a POS + inventory system from scratch. POS systems look simple but tend to accumulate a lot of hidden complexity (hardware integration, returns, tax handling, inventory adjustments, reporting, etc.).
+
+However, you need to evaluate this carefully because *your system is not a standard retail POS* — it has *bookings, tickets, timeslots, and assets*, which most POS systems do not understand.
+
+Below is a *practical way to think about this decision*.
+
+---
+
+# 1. Should You Build or Integrate?
+
+## Build POS yourself if:
+
+* POS is *core to your product differentiation*
+* You want *tight integration with booking logic*
+* You want *full control over UX*
+* Your POS needs are *very specialised*
+
+## Integrate with existing POS if:
+
+* POS is *not your core product*
+* You mainly need *retail functionality*
+* You want *inventory management quickly*
+* You want *hardware integration solved*
+
+For most booking systems, the *best approach is hybrid*:
+
+*Optimo POS frontend + external POS engine for retail*
+
+Meaning:
+
+
+Optimo POS UI
+        │
+        ├── Booking engine (Optimo)
+        └── Retail inventory + POS engine
+
+
+---
+
+# 2. What You Need From an External POS
+
+If you integrate, the system must support:
+
+### Core POS
+
+* Barcode scanning
+* Receipts
+* Cash drawer
+* Split payments
+* Returns/refunds
+* Payment terminal integrations
+
+### Inventory
+
+* SKU management
+* Stock levels
+* Multiple locations
+* Stock movements
+* Stock counts
+* Supplier management
+* Purchase orders
+
+### Retail
+
+* Product variants (size/colour)
+* Promotions
+* Bundles
+* Price overrides
+* Discounts
+
+### APIs
+
+*Critical requirement*
+
+You must have:
+
+* REST API
+* Webhooks
+* SDK (optional)
+
+Because Optimo must:
+
+* create transactions
+* record payments
+* sync products
+* sync stock
+
+---
+
+# 3. Open Source POS Systems Worth Considering
+
+Here are *some of the best open-source POS systems* that could work as a white-label base.
+
+---
+
+# 1️⃣ Odoo POS
+
+Very strong candidate.
+
+### Pros
+
+* Full POS system
+* Full inventory management
+* Purchase orders
+* Barcode support
+* Hardware support
+* Large ecosystem
+* Modern UI
+* White-label possible
+* Good API
+
+### Cons
+
+* Python stack
+* Some complexity
+* Licensing for some modules
+
+### Architecture
+
+
+Optimo
+   │
+   ├── Booking system
+   └── Odoo POS
+         ├ inventory
+         ├ products
+         ├ receipts
+         └ payments
+
+
+Many companies embed Odoo POS.
+
+---
+
+# 2️⃣ ERPNext POS
+
+Another *excellent open-source option*.
+
+### Pros
+
+* Fully open source
+* Inventory
+* POS
+* Purchase orders
+* Barcode
+* Multi-store
+* Very strong accounting
+
+### Cons
+
+* Smaller ecosystem
+* Python stack
+* UI less polished than Odoo
+
+But very capable.
+
+---
+
+# 3️⃣ uniCenta POS
+
+Retail-focused.
+
+### Pros
+
+* Mature POS
+* Barcode scanning
+* Hardware support
+* Simple
+
+### Cons
+
+* No modern APIs
+* Java desktop application
+* Hard to integrate
+
+Probably *not ideal for SaaS architecture*.
+
+---
+
+# 4️⃣ Floreant POS
+
+Used in restaurants.
+
+Pros:
+
+* Open source
+* Stable
+
+Cons:
+
+* Restaurant-focused
+* Not strong on inventory
+* Java desktop
+
+Not ideal for your case.
+
+---
+
+# 5️⃣ Vue Storefront + Medusa (Headless commerce)
+
+This is a *modern architecture option*.
+
+Medusa:
+
+* open source commerce backend
+* inventory
+* products
+* APIs
+* headless
+
+Then build your POS UI.
+
+Pros:
+
+* modern
+* API-first
+* flexible
+
+Cons:
+
+* requires more development
+
+---
+
+# 4. My Recommended Approach
+
+Given your platform and architecture, the *best approach would likely be*:
+
+### Option A (Most Practical)
+
+Use *Odoo POS for inventory + retail*.
+
+Then integrate:
+
+
+Optimo POS UI
+     │
+     ├ Booking engine
+     └ Odoo POS API
+            │
+            ├ products
+            ├ stock
+            ├ payments
+            └ receipts
+
+
+Benefits:
+
+* inventory solved
+* retail solved
+* accounting integration possible
+* white-label possible
+
+---
+
+### Option B (More Control)
+
+Build *Optimo POS UI* but integrate *Medusa (headless commerce)* for:
+
+* products
+* inventory
+* pricing
+* promotions
+
+This gives *maximum flexibility*.
+
+---
+
+# 5. Important Architecture Decision
+
+You must decide:
+
+### Where transactions live
+
+Two possibilities:
+
+---
+
+## Model A — POS is master
+
+
+POS system
+   │
+   ├ inventory
+   ├ payments
+   └ sales
+        │
+        └ Optimo booking record
+
+
+Works for retail.
+
+---
+
+## Model B — Optimo is master (recommended)
+
+
+Optimo transaction
+        │
+        ├ booking items
+        ├ retail items
+        ├ payment
+        └ receipt
+               │
+               └ update POS inventory
+
+
+This keeps *Optimo as system of record*.
+
+---
+
+# 6. Hardware Integration
+
+POS systems also solve:
+
+* receipt printers
+* barcode scanners
+* cash drawers
+* payment terminals
+
+These integrations are painful to build yourself.
+
+This alone can save *months of development*.
+
+---
+
+# 7. My Honest Recommendation
+
+Given your system and roadmap:
+
+*Best long-term architecture*
+
+
+Optimo POS (your UI)
+        │
+        ├ Booking Engine
+        │
+        └ Retail Engine
+              │
+              └ Inventory + products
+                   (open source POS)
+
+
+So you still *own the POS experience* but avoid building:
+
+* inventory
+* stock control
+* purchasing
+* barcode systems
+* retail reporting
+
+---
+
+# 8. Reality Check
+
+Building *POS + inventory + retail* properly usually takes:
+
+* 12–24 months
+* large QA effort
+* constant maintenance
+
+Which is why even very large companies integrate existing POS engines.
+
+---
+
+✅ If you'd like, I can also show you something extremely useful for this decision:
+
+*The minimal architecture needed for an Optimo POS system*
+
+This often saves *years of development mistakes* because POS systems have some hidden architectural traps (especially around inventory, payments, and refunds).- Snorkels
+- Fins
+- Goggles
+- Suncreme
+- Water bottles

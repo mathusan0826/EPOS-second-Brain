@@ -1,0 +1,14 @@
+Frontend :- React, Vite, Tailwind CSS
+Backend :- .net core
+Database :- PostgreSQL or MsSQL
+Architecture :- Microservice
+Real-Time Layer :- SignalIR
+Offline Support :- IndexedDB + Service Workers or SQLite
+Payment Integration :- Stripe or Cash / Manual Payment or Hybrid Approach
+Hardware Integration :- Barcode Scanner, ESC/POS Printer, Cash Drawer, optional: Scale / Customer Display
+Deployment :- AWS & Azure
+Auth & Security :- JWT + RBAC + HTTPS + encrypted local storage + audit logging
+CI/CD :- Azure DevOps, GitHub Actions
+Backup Recovery :- Automated DB backups, point-in-time restore, offline sync recovery
+Monitoring & Logging :- Azure Monitor / Application Insights / ELK for multi-shop & terminal errors
+Conflict Resolution :- Timestamp / version-based merge for offline → online sync
